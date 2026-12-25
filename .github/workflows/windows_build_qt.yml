@@ -57,9 +57,11 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
+
+      # actions/checkout elides tags, fetch them primarily for releases
       - name: Add MTC
         run: python add_mtc_pcsx2.py .
-      # actions/checkout elides tags, fetch them primarily for releases
+
       - name: Fetch Tags
         if: ${{ inputs.fetchTags }}
         run: git fetch --tags --no-recurse-submodules
