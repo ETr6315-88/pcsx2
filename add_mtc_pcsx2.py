@@ -5,6 +5,10 @@
 import pathlib
 import sys
 
+# Windows (cp1252) のコンソールでも日本語を出力できるようにする
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 paths = {e: root / f"pcsx2/USB/usb-pad/usb-train.{e}" for e in ("h", "cpp")}
 src = {e: p.read_text(encoding="utf-8") for e, p in paths.items()}
